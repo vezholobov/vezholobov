@@ -1,0 +1,28 @@
+# .github/workflows/space-shooter.yml
+# Turns the contribution graph into a Space Invaders game GIF.
+# Output: assets/space-shooter.gif, committed to main.
+
+name: space-shooter
+on:
+  schedule:
+    - cron: "0 0 * * *"
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - name: Generate space shooter GIF
+        uses: czl9707/gh-space-shooter@v1
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          username: vezholobov
+          output-path: assets/space-shooter.gif
+          strategy: column
+          fps: 40

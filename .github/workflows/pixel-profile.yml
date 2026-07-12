@@ -1,0 +1,40 @@
+# .github/workflows/pixel-profile.yml
+# Hero card generator for the GitHub profile README.
+# Generates one or more pixel-art style GitHub stats cards and pushes them to
+# the `output` branch, where they're served as raw files at:
+#   https://raw.githubusercontent.com/vezholobov/vezholobov/output/<filename>.<ext>
+#
+# Verified 2026-07-12 against LuciNyan/pixel-profile action@main.
+
+name: pixel-profile
+on:
+  schedule:
+    - cron: "0 */24 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Generate cards
+        uses: LuciNyan/pixel-profile/action@main
+        with:
+          outputs: |
+            github-stats?username=vezholobov&theme=fuji&dithering=true&hide=avatar
+          crt_outputs: |
+            github-stats-crt?username=vezholobov&screen_effect=true&theme=crt&dithering=true
+
+      - name: Push to output branch
+        uses: crazy-max/ghaction-github-pages@v3.1.0
+        with:
+          target_branch: output
+          build_dir: dist
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
