@@ -2,7 +2,7 @@
 # Hero card generator for the GitHub profile README.
 # Generates one or more pixel-art style GitHub stats cards and pushes them to
 # the `output` branch, where they're served as raw files at:
-#   https://raw.githubusercontent.com/vezholobov/vezholobov/output/<filename>.<ext>
+#   https://raw.githubusercontent.com/vezholobov/setiboy/output/<filename>.<ext>
 #
 # Verified 2026-07-12 against LuciNyan/pixel-profile action@main.
 

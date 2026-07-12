@@ -1,7 +1,7 @@
 # Vezholobov / setiboy
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/vezholobov/vezholobov/output/github-stats-crt.png" alt="CRT stats card" width="780" />
+  <img src="https://raw.githubusercontent.com/vezholobov/setiboy/output/github-stats-crt.png" alt="CRT stats card" width="780" />
 </p>
 
 ## Projects
@@ -24,7 +24,7 @@
 ## Activity
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/vezholobov/vezholobov/main/assets/space-shooter.gif" alt="space-shooter contribution graph" width="780" />
+  <img src="https://raw.githubusercontent.com/vezholobov/setiboy/main/assets/space-shooter.gif" alt="space-shooter contribution graph" width="780" />
 </p>
 
 ---
