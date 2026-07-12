@@ -26,10 +26,14 @@ jobs:
       - name: Generate cards
         uses: LuciNyan/pixel-profile/action@main
         with:
+          # IMPORTANT: outputs paths are RELATIVE to the build_dir used by
+          # ghaction-github-pages (which is `dist/`). If you omit the
+          # `dist/` prefix, the action writes to the runner root and
+          # `Build dir does not exist` will fail the next step.
           outputs: |
-            github-stats?username=vezholobov&theme=fuji&dithering=true&hide=avatar
+            dist/github-stats?username=vezholobov&theme=fuji&dithering=true&hide=avatar
           crt_outputs: |
-            github-stats-crt?username=vezholobov&screen_effect=true&theme=crt&dithering=true
+            dist/github-stats-crt?username=vezholobov&screen_effect=true&theme=crt&dithering=true
 
       - name: Push to output branch
         uses: crazy-max/ghaction-github-pages@v3.1.0
