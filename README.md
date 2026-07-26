@@ -21,12 +21,6 @@
   </a>
 </p>
 
-## Activity
-
-<p align="center">
-  <img src="https://raw.githubusercontent.com/vezholobov/setiboy/main/assets/space-shooter.gif" alt="space-shooter contribution graph" width="780" />
-</p>
-
 ---
 
-<sub>Retro profile built with <a href="https://github.com/LuciNyan/pixel-profile">pixel-profile</a>, <a href="https://github.com/czl9707/gh-space-shooter">gh-space-shooter</a>, and <a href="https://github.com/tandpfun/skill-icons">skill-icons</a>.</sub>
+<sub>Retro profile built with <a href="https://github.com/LuciNyan/pixel-profile">pixel-profile</a> and <a href="https://github.com/tandpfun/skill-icons">skill-icons</a>.</sub>
