@@ -2,9 +2,6 @@
 # Never commit the Action's `dist/` to main — it bloats the repo.
 dist/
 
-# Regenerated daily by space-shooter workflow; do NOT edit by hand.
-assets/space-shooter.gif
-
 # Editor / OS.
 .DS_Store
 *.swp
