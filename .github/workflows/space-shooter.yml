@@ -1,6 +1,10 @@
 # .github/workflows/space-shooter.yml
 # Turns the contribution graph into a Space Invaders game GIF.
-# Output: assets/space-shooter.gif, committed to main.
+# Output: assets/space-shooter.gif, committed to draft/retro-readme.
+#
+# v2 (2026-07-26): czl9707/gh-space-shooter@v1 itself does git add + push,
+# but `assets/space-shooter.gif` is in .gitignore. Decouple: generate to
+# /tmp/, then a dedicated step force-commits with `git add -f`.
 
 name: space-shooter
 on:
@@ -14,16 +18,27 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 2
+          token: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Generate space shooter GIF
         uses: czl9707/gh-space-shooter@v1
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
           username: vezholobov
-          output-path: assets/space-shooter.gif
+          output-path: /tmp/space-shooter.gif
           strategy: random
-          fps: 30
+
+      - name: Force-commit output
+        run: |
+          mkdir -p assets
+          cp /tmp/space-shooter.gif assets/space-shooter.gif
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git config user.name  "github-actions[bot]"
+          git add -f assets/space-shooter.gif
+          git diff --staged --quiet || git commit -m "Update space shooter game GIF"
+          git push
