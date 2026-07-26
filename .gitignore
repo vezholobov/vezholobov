@@ -1,7 +1,3 @@
-# Generated artifacts (pushed to `output` branch by pixel-profile workflow).
-# Never commit the Action's `dist/` to main — it bloats the repo.
-dist/
-
 # Editor / OS.
 .DS_Store
 *.swp

@@ -1,9 +1,5 @@
 # Vezholobov / setiboy
 
-<p align="center">
-  <img src="https://raw.githubusercontent.com/vezholobov/setiboy/output/github-stats-crt.png" alt="CRT stats card" width="780" />
-</p>
-
 ## Projects
 
 | Project | What it does | Stack |
